@@ -70,7 +70,7 @@ To protect national sovereignty and corporate intellectual property across borde
 
 * **No Commercial Override of Law:** Purchasing an `iWEOIDtech` runtime license or enterprise `ICIT` directory subscription never grants an exemption from `ITR` mathematical bounds. If a licensed system breaches the $75\%$ Symmetry Gate or exceeds $45$ drift cycles, the ITR cloud control plane automatically revokes compliance status.
 * **No Regulatory Lock-In:** Because `ITR` is published as an open mathematical standard, any sovereign government or third-party engineering team may independently verify compliance proofs against the public `itr-governance-standard` schemas and reference validators.
-* **Synchronized 12-Month Integrity Cycle:** Both `ITR` system certificates and `ICIT` human credentials expire automatically after **365 days**, preventing static, outdated compliance claims in both software and human teams.
+* **Universal 12-Month Ecosystem Integrity & Renewal Cycle:** Every certification, audit seal, and operational license across the entire Iweo Global Inc. ecosystem—including **ITR** system certificates, **SAIA** regulatory audit seals, **iWEOIDtech** runtime SDK license tokens, and **ICIT** human engineering credentials—is governed by a strict **12-month (365-day) renewal cycle**. Upon expiration, active verification automatically lapses (`EXPIRED_RENEWAL_REQUIRED`) until full re-evaluation completes, ensuring continuous mathematical and operational cohesion with rapid technological advancement.
 
 ---
 
