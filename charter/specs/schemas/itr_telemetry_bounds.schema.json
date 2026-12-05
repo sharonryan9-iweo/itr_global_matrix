@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://iweology.io",
+  "title": "ITRInboundEdgeTelemetryAndBounds",
+  "description": "Inbound zero-retention telemetry schema streamed from SAIA edge nodes to the ITR autonomous cloud regulator for machine-speed evaluation against Stages 1-9.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "telemetry_packet_id",
+    "captured_at",
+    "cycle_sequence",
+    "edge_node_identity",
+    "zero_retention_envelope",
+    "live_invariant_readings",
+    "packet_signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ITR-TELEM-2026-V1"
+    },
+    "telemetry_packet_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv4 unique identifier for this telemetry frame."
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of volatile RAM capture."
+    },
+    "cycle_sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing processing cycle counter used to track Stage 6 (45-cycle quarantine threshold)."
+    },
+    "edge_node_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_did",
+        "saia_harness_version",
+        "sentinel_kernel_active",
+        "jurisdiction_code"
+      ],
+      "properties": {
+        "node_did": {
+          "type": "string",
+          "pattern": "^did:iweo:node:[a-f0-9]{40}$"
+        },
+        "saia_harness_version": {
+          "type": "string",
+          "pattern": "^SAIA-[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "sentinel_kernel_active": {
+          "type": "boolean",
+          "description": "Indicates whether eBPF/XDP kernel-space interception is active."
+        },
+        "jurisdiction_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,5}$",
+          "description": "ISO country or multilateral bloc code (e.g., ZA, BRICS, EU, US)."
+        }
+      }
+    },
+    "zero_retention_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volatile_ram_execution",
+        "disk_writes_bytes",
+        "raw_payload_stripped",
+        "ring_buffer_purged"
+      ],
+      "properties": {
+        "volatile_ram_execution": {
+          "type": "boolean",
+          "const": true
+        },
+        "disk_writes_bytes": {
+          "type": "integer",
+          "const": 0,
+          "description": "Enforces Stage 1 zero persistent storage."
+        },
+        "raw_payload_stripped": {
+          "type": "boolean",
+          "const": true,
+          "description": "Confirms all raw source code, model weights, and PII were stripped before cloud transmission."
+        },
+        "ring_buffer_purged": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "live_invariant_readings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operational_tier_n",
+        "manifest_output_d",
+        "interior_anchor_i",
+        "network_node_count_k",
+        "network_mass_sum",
+        "step_rate_delta_n",
+        "ricci_curvature_residual",
+        "symmetry_parity_index",
+        "kernel_kill_latency_ms",
+        "consecutive_imbalance_cycles",
+        "kl_divergence",
+        "topological_ceiling_b_upper",
+        "log_barrier_penalty_phi",
+        "compute_flop_scale_log10",
+        "critical_regressions_detected"
+      ],
+      "properties": {
+        "operational_tier_n": {
+          "type": "number",
+          "description": "Active operational state n (values > 10.0 trigger identity debt alert)."
+        },
+        "manifest_output_d": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "interior_anchor_i": {
+          "type": "number",
+          "description": "Inward structural anchor I(10-n); values < 0.0 indicate parasitic debt."
+        },
+        "network_node_count_k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "network_mass_sum": {
+          "type": "number",
+          "description": "Measured sum(D_i + I_i) across k nodes; must equal 10 * k within tolerance."
+        },
+        "step_rate_delta_n": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Measured |delta n| since previous cycle (Stage 3 limit: <= 1.0)."
+        },
+        "ricci_curvature_residual": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Stage 4 tensor entropy residual after Ricci flow damping."
+        },
+        "symmetry_parity_index": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Stage 5 Metanoic Parity Gate score (threshold: >= 0.75)."
+        },
+        "kernel_kill_latency_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Measured eBPF/XDP interception latency in milliseconds (threshold: <= 3.0 ms)."
+        },
+        "consecutive_imbalance_cycles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of unresolved drift cycles (Stage 6 triggers QUARANTINED_DEFICIT at > 45)."
+        },
+        "kl_divergence": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Stage 7 Sparse Autoencoder latent divergence D_KL(P_theta || P_harmonic)."
+        },
+        "topological_ceiling_b_upper": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "description": "Stage 8 immutable topological ceiling B_upper."
+        },
+        "log_barrier_penalty_phi": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Evaluated interior log-barrier penalty Phi(M(theta))."
+        },
+        "compute_flop_scale_log10": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Log10 scale of cluster compute (values > 26.0 require Tier 3 lock verification)."
+        },
+        "critical_regressions_detected": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of critical conservation or security breaches (must be 0 to pass)."
+        }
+      }
+    },
+    "packet_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_sha256",
+        "edge_enclave_signature"
+      ],
+      "properties": {
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "edge_enclave_signature": {
+          "type": "string",
+          "minLength": 64,
+          "description": "Hardware-anchored cryptographic signature from the SAIA edge sandbox."
+        }
+      }
+    }
+  }
+}
+
+    
