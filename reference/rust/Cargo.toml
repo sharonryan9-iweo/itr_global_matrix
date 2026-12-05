@@ -1,0 +1,17 @@
+[package]
+name = "itr-invariants"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-allocation (#![no_std]) kernel-space constants and 9-stage invariant checks for the Intelligent Technology Regulator (ITR)."
+license = "Apache-2.0"
+repository = "https://github.com"
+
+[lib]
+name = "itr_invariants"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
