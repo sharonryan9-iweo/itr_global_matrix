@@ -1,0 +1,52 @@
+name: Anchor ITR Cryptographic Proofs (SHA-256 & OpenTimestamps)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cryptographic-ledger-anchor:
+    name: Generate SHA256SUMS & OpenTimestamps Bitcoin Proof
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install OpenTimestamps Client
+        run: |
+          python -m pip install --upgrade pip
+          pip install opentimestamps-client
+
+      - name: Generate Deterministic SHA256SUMS.txt Manifest
+        run: |
+          mkdir -p proofs
+          find README.md charter specs reference -type f | sort | xargs sha256sum > proofs/SHA256SUMS.txt
+          cat proofs/SHA256SUMS.txt
+
+      - name: Stamp SHA256SUMS.txt via OpenTimestamps Calendars
+        run: |
+          ots stamp proofs/SHA256SUMS.txt
+          ls -lh proofs/
+
+      - name: Commit Cryptographic Proofs to Repository
+        run: |
+          git config user.name "ITR Sovereign Proof Bot"
+          git config user.email "admin@iweology.io"
+          git add proofs/SHA256SUMS.txt proofs/SHA256SUMS.txt.ots
+          if git diff --staged --quiet; then
+            echo "No changes to cryptographic proofs."
+          else
+            git commit -m "Anchor ITR cryptographic proofs (SHA-256 + OpenTimestamps)"
+            git push
+          fi
