@@ -1,0 +1,81 @@
+name: Validate ITR Global Matrix & Invariants
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-schemas-and-invariants:
+    name: JSON Schema & 9-Stage Invariant Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Schema Validation Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install jsonschema
+
+      - name: Validate JSON Schemas (Draft 2020-12)
+        run: |
+          python - << 'EOF'
+          import json
+          import pathlib
+          from jsonschema import Draft202012Validator
+
+          schema_paths = [
+              "specs/schemas/itr_telemetry_bounds.schema.json",
+              "specs/schemas/itr_compliance_certificate.schema.json",
+          ]
+
+          for path_str in schema_paths:
+              path = pathlib.Path(path_str)
+              assert path.exists(), f"Missing schema file: {path_str}"
+              with path.open("r", encoding="utf-8") as f:
+                  schema_data = json.load(f)
+              Draft202012Validator.check_schema(schema_data)
+              print(f"VERIFIED SCHEMA: {path_str}")
+          EOF
+
+      - name: Run 9-Stage Invariant Unit Tests
+        env:
+          PYTHONPATH: reference/python
+        run: |
+          python -m unittest discover -s reference/python -p "test_*.py" -v
+
+      - name: End-to-End Schema Round-Trip Check
+        env:
+          PYTHONPATH: reference/python
+        run: |
+          python - << 'EOF'
+          import json
+          from jsonschema import validate
+          from itr_invariants import ItrCloudRegulator
+          from test_itr_invariants import build_valid_telemetry_packet
+
+          with open("specs/schemas/itr_telemetry_bounds.schema.json", "r", encoding="utf-8") as f:
+              telem_schema = json.load(f)
+          with open("specs/schemas/itr_compliance_certificate.schema.json", "r", encoding="utf-8") as f:
+              cert_schema = json.load(f)
+
+          packet = build_valid_telemetry_packet()
+          validate(instance=packet, schema=telem_schema)
+
+          regulator = ItrCloudRegulator(spec_sha256="c" * 64, cloud_signing_secret="ci-verification-key")
+          cert = regulator.evaluate_telemetry(telemetry=packet, scope_tier="NATIONAL_MINISTRY")
+          validate(instance=cert, schema=cert_schema)
+          print("VERIFIED END-TO-END: Inbound telemetry and ACTIVE_VERIFIED certificate passed strict JSON Schema validation.")
+          EOF
