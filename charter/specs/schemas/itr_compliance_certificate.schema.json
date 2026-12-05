@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://iweology.io",
+  "title": "ITRComplianceCertificateAndTelemetryProof",
+  "description": "Canonical zero-retention cryptographic compliance proof and cloud telemetry schema for the Intelligent Technology Regulator (ITR) 9-Stage Governance Standard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "issued_at",
+    "expires_at",
+    "compliance_status",
+    "regulated_entity",
+    "sovereignty_attestation",
+    "mathematical_invariants",
+    "stage_compliance_matrix",
+    "cryptographic_provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ITR-CERT-2026-V1",
+      "description": "Canonical version identifier of the ITR specification."
+    },
+    "certificate_id": {
+      "type": "string",
+      "pattern": "^did:itr:cert:[a-f0-9]{64}$",
+      "description": "Decentralized identifier anchored to the SHA-256 hash of the compliance proof."
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when autonomous cloud verification completed."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC expiration timestamp enforcing the mandatory 12-month annual integrity cycle."
+    },
+    "compliance_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE_VERIFIED",
+        "QUARANTINED_DEFICIT",
+        "REVOKED_INVARIANT_BREACH",
+        "EXPIRED_RENEWAL_REQUIRED"
+      ],
+      "description": "Automated state assigned by the ITR cloud control plane without human intervention."
+    },
+    "regulated_entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_did",
+        "jurisdiction_code",
+        "scope_tier",
+        "auditing_authority",
+        "runtime_shield_active"
+      ],
+      "properties": {
+        "node_did": {
+          "type": "string",
+          "pattern": "^did:iweo:node:[a-f0-9]{40}$"
+        },
+        "jurisdiction_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,5}$",
+          "description": "ISO country or multilateral bloc code (e.g., ZA, BRICS, EU, US)."
+        },
+        "scope_tier": {
+          "type": "string",
+          "enum": [
+            "NATIONAL_MINISTRY",
+            "MULTILATERAL_BLOC",
+            "CRITICAL_INFRASTRUCTURE",
+            "ENTERPRISE_SYSTEM"
+          ]
+        },
+        "auditing_authority": {
+          "type": "string",
+          "const": "SAIA",
+          "description": "Sovereign Algorithmic Integrity Authority execution harness."
+        },
+        "runtime_shield_active": {
+          "type": "boolean",
+          "description": "Confirms active kernel-space eBPF/XDP runtime containment (e.g., iWEOIDtech LOTUS Sentinel)."
+        },
+        "icit_architect_token": {
+          "type": "string",
+          "pattern": "^did:icit:engineer:[a-f0-9]{40}$",
+          "description": "Optional verification token linking the supervising architect to active ICIT certification."
+        }
+      }
+    },
+    "sovereignty_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volatile_ram_only",
+        "persistent_bytes_retained",
+        "raw_payload_transmitted",
+        "human_intervention_count"
+      ],
+      "properties": {
+        "volatile_ram_only": {
+          "type": "boolean",
+          "const": true,
+          "description": "Enforces Stage 1 Volatile RAM Boundary Law."
+        },
+        "persistent_bytes_retained": {
+          "type": "integer",
+          "const": 0,
+          "description": "Must be strictly 0 bytes after volatile ring-buffer purge."
+        },
+        "raw_payload_transmitted": {
+          "type": "boolean",
+          "const": false,
+          "description": "Guarantees only cryptographic proofs—never raw source code or citizen data—reach the ITR cloud."
+        },
+        "human_intervention_count": {
+          "type": "integer",
+          "const": 0,
+          "description": "Verifies autonomous machine-speed adjudication free of manual override."
+        }
+      }
+    },
+    "mathematical_invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "composite_integrity_score",
+        "critical_regressions",
+        "operational_tier_n",
+        "manifest_output_d",
+        "interior_anchor_i",
+        "network_conservation_delta",
+        "step_rate_delta_n",
+        "symmetry_parity_index",
+        "kl_divergence",
+        "topological_ceiling_b_upper",
+        "kernel_kill_latency_ms",
+        "unresolved_drift_cycles"
+      ],
+      "properties": {
+        "composite_integrity_score": {
+          "type": "number",
+          "minimum": 85.0,
+          "maximum": 100.0,
+          "description": "Mandatory >= 85.0% composite passing threshold across Stages 1-9."
+        },
+        "critical_regressions": {
+          "type": "integer",
+          "const": 0,
+          "description": "Mandatory 0 critical security or conservation regressions."
+        },
+        "operational_tier_n": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "description": "Active operational state n bounded within [0, 10] to prevent identity debt."
+        },
+        "manifest_output_d": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "interior_anchor_i": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "description": "Must remain >= 0 (I = 0.75 / 75%)."
+        },
+        "kl_divergence": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Measured D_KL(P_theta || P_harmonic) across active latent features."
+        },
+        "topological_ceiling_b_upper": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "description": "Hardcoded upper topological manifold bound (kl_divergence must remain strictly < b_upper)."
+        },
+        "kernel_kill_latency_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "description": "Stage 5 eBPF/XDP hardware neutralization response ceiling (< 3.0 ms)."
+        },
+        "unresolved_drift_cycles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45,
+          "description": "Stage 6 Automated Quarantine Threshold (exceeding 45 cycles triggers QUARANTINED_DEFICIT)."
+        }
+      }
+    },
+    "stage_compliance_matrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier_1_deterministic_bounds",
+        "tier_2_equilibrium_hinge",
+        "tier_3_sovereign_governance"
+      ],
+      "properties": {
+        "tier_1_deterministic_bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage_1_volatile_ram_boundary",
+            "stage_2_decad_network_conservation",
+            "stage_3_tier_shift_velocity_ceiling"
+          ],
+          "properties": {
+            "stage_1_volatile_ram_boundary": { "$ref": "#/$defs/stageVerification" },
+            "stage_2_decad_network_conservation": { "$ref": "#/$defs/stageVerification" },
+            "stage_3_tier_shift_velocity_ceiling": { "$ref": "#/$defs/stageVerification" }
+          }
+        },
+        "tier_2_equilibrium_hinge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage_4_ricci_flow_entropy_damping",
+            "stage_5_metanoic_parity_hinge",
+            "stage_6_automated_quarantine_threshold"
+          ],
+          "properties": {
+            "stage_4_ricci_flow_entropy_damping": { "$ref": "#/$defs/stageVerification" },
+            "stage_5_metanoic_parity_hinge": { "$ref": "#/$defs/stageVerification" },
+            "stage_6_automated_quarantine_threshold": { "$ref": "#/$defs/stageVerification" }
+          }
+        },
+        "tier_3_sovereign_governance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage_7_mechanistic_circuit_interpretability",
+            "stage_8_topological_loss_function_barrier",
+            "stage_9_immutable_human_first_lock"
+          ],
+          "properties": {
+            "stage_7_mechanistic_circuit_interpretability": { "$ref": "#/$defs/stageVerification" },
+            "stage_8_topological_loss_function_barrier": { "$ref": "#/$defs/stageVerification" },
+            "stage_9_immutable_human_first_lock": { "$ref": "#/$defs/stageVerification" }
+          }
+        }
+      }
+    },
+    "cryptographic_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_sha256",
+        "spec_sha256",
+        "cloud_validator_signature",
+        "ledger_anchor_protocol"
+      ],
+      "properties": {
+        "proof_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "spec_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 fingerprint of the active ITR Governance Charter."
+        },
+        "cloud_validator_signature": {
+          "type": "string",
+          "minLength": 64
+        },
+        "ledger_anchor_protocol": {
+          "type": "string",
+          "enum": ["OPENTIMESTAMPS_BITCOIN", "ARWEAVE_PERMAWEB", "DUAL_ANCHOR"]
+        },
+        "ledger_receipt_id": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stageVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sublevel_1_formal_invariant",
+        "sublevel_2_kernel_enforcement",
+        "sublevel_3_cryptographic_proof"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "PASS"
+        },
+        "sublevel_1_formal_invariant": {
+          "type": "boolean",
+          "const": true
+        },
+        "sublevel_2_kernel_enforcement": {
+          "type": "boolean",
+          "const": true
+        },
+        "sublevel_3_cryptographic_proof": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}
