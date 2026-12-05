@@ -20,23 +20,19 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "ITR-CERT-2026-V1",
-      "description": "Canonical version identifier of the ITR specification."
+      "const": "ITR-CERT-2026-V1"
     },
     "certificate_id": {
       "type": "string",
-      "pattern": "^did:itr:cert:[a-f0-9]{64}$",
-      "description": "Decentralized identifier anchored to the SHA-256 hash of the compliance proof."
+      "pattern": "^did:itr:cert:[a-f0-9]{64}$"
     },
     "issued_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "ISO-8601 UTC timestamp when autonomous cloud verification completed."
+      "format": "date-time"
     },
     "expires_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "ISO-8601 UTC expiration timestamp enforcing the mandatory 12-month annual integrity cycle."
+      "format": "date-time"
     },
     "compliance_status": {
       "type": "string",
@@ -45,8 +41,7 @@
         "QUARANTINED_DEFICIT",
         "REVOKED_INVARIANT_BREACH",
         "EXPIRED_RENEWAL_REQUIRED"
-      ],
-      "description": "Automated state assigned by the ITR cloud control plane without human intervention."
+      ]
     },
     "regulated_entity": {
       "type": "object",
@@ -65,8 +60,7 @@
         },
         "jurisdiction_code": {
           "type": "string",
-          "pattern": "^[A-Z]{2,5}$",
-          "description": "ISO country or multilateral bloc code (e.g., ZA, BRICS, EU, US)."
+          "pattern": "^[A-Z]{2,5}$"
         },
         "scope_tier": {
           "type": "string",
@@ -79,17 +73,14 @@
         },
         "auditing_authority": {
           "type": "string",
-          "const": "SAIA",
-          "description": "Sovereign Algorithmic Integrity Authority execution harness."
+          "const": "SAIA"
         },
         "runtime_shield_active": {
-          "type": "boolean",
-          "description": "Confirms active kernel-space eBPF/XDP runtime containment (e.g., iWEOIDtech LOTUS Sentinel)."
+          "type": "boolean"
         },
         "icit_architect_token": {
           "type": "string",
-          "pattern": "^did:icit:engineer:[a-f0-9]{40}$",
-          "description": "Optional verification token linking the supervising architect to active ICIT certification."
+          "pattern": "^did:icit:engineer:[a-f0-9]{40}$"
         }
       }
     },
@@ -105,23 +96,19 @@
       "properties": {
         "volatile_ram_only": {
           "type": "boolean",
-          "const": true,
-          "description": "Enforces Stage 1 Volatile RAM Boundary Law."
+          "const": true
         },
         "persistent_bytes_retained": {
           "type": "integer",
-          "const": 0,
-          "description": "Must be strictly 0 bytes after volatile ring-buffer purge."
+          "const": 0
         },
         "raw_payload_transmitted": {
           "type": "boolean",
-          "const": false,
-          "description": "Guarantees only cryptographic proofs—never raw source code or citizen data—reach the ITR cloud."
+          "const": false
         },
         "human_intervention_count": {
           "type": "integer",
-          "const": 0,
-          "description": "Verifies autonomous machine-speed adjudication free of manual override."
+          "const": 0
         }
       }
     },
@@ -146,19 +133,16 @@
         "composite_integrity_score": {
           "type": "number",
           "minimum": 85.0,
-          "maximum": 100.0,
-          "description": "Mandatory >= 85.0% composite passing threshold across Stages 1-9."
+          "maximum": 100.0
         },
         "critical_regressions": {
           "type": "integer",
-          "const": 0,
-          "description": "Mandatory 0 critical security or conservation regressions."
+          "const": 0
         },
         "operational_tier_n": {
           "type": "number",
           "minimum": 0.0,
-          "maximum": 10.0,
-          "description": "Active operational state n bounded within [0, 10] to prevent identity debt."
+          "maximum": 10.0
         },
         "manifest_output_d": {
           "type": "number",
@@ -168,30 +152,40 @@
         "interior_anchor_i": {
           "type": "number",
           "minimum": 0.0,
-          "maximum": 10.0,
-          "description": "Must remain >= 0 (I = 0.75 / 75%)."
+          "maximum": 10.0
+        },
+        "network_conservation_delta": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.0001
+        },
+        "step_rate_delta_n": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "symmetry_parity_index": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.0
         },
         "kl_divergence": {
           "type": "number",
-          "minimum": 0.0,
-          "description": "Measured D_KL(P_theta || P_harmonic) across active latent features."
+          "minimum": 0.0
         },
         "topological_ceiling_b_upper": {
           "type": "number",
-          "exclusiveMinimum": 0.0,
-          "description": "Hardcoded upper topological manifold bound (kl_divergence must remain strictly < b_upper)."
+          "exclusiveMinimum": 0.0
         },
         "kernel_kill_latency_ms": {
           "type": "number",
           "minimum": 0.0,
-          "maximum": 3.0,
-          "description": "Stage 5 eBPF/XDP hardware neutralization response ceiling (< 3.0 ms)."
+          "maximum": 3.0
         },
         "unresolved_drift_cycles": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 45,
-          "description": "Stage 6 Automated Quarantine Threshold (exceeding 45 cycles triggers QUARANTINED_DEFICIT)."
+          "maximum": 45
         }
       }
     },
@@ -264,8 +258,7 @@
         },
         "spec_sha256": {
           "type": "string",
-          "pattern": "^[a-f0-9]{64}$",
-          "description": "SHA-256 fingerprint of the active ITR Governance Charter."
+          "pattern": "^[a-f0-9]{64}$"
         },
         "cloud_validator_signature": {
           "type": "string",
