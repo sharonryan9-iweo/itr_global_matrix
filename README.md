@@ -39,9 +39,9 @@ The **ITR Global Matrix** eliminates regulatory capture and legislative lag thro
    $$D(n) \longleftrightarrow I(10^{-n}) \quad \text{and} \quad \sum_{i=1}^{k} \left( D_i(n_i) + I_i(10 - n_i) \right) = 10k \quad \forall \ n \in \mathbb{R}$$
    *Prevents hyper-manifestation ($n > 10$) and parasitic identity debt ($I < 0$).*
 
-2. **Topological Loss-Function Ceiling ($B_{upper}$):**
-   $$\mathcal{L}_{total}(\theta) = \mathcal{L}_{task}(\theta) + \lambda \Phi(\mathcal{M}(\theta)), \quad \Phi(\mathcal{M}(\theta)) = -\sum_{i=1}^{k} \log \left( B_{upper} - D_{KL}\big( P_{\theta}(\mathbf{z}_i) \,\Vert{}\, P_{harmonic}(\mathbf{z}_i) \big) \right)$$
-   *Forces automatic gradient collapse ($\Phi \to \infty$) if latent weights drift toward deceptive or destructive trajectories.*
+2. **Topological Loss-Function Ceiling ($B_{upper}$):** Forces automatic gradient collapse ($\Phi \to \infty$) if latent weights drift toward deceptive or destructive trajectories:
+
+$$\mathcal{L}_{total}(\theta) = \mathcal{L}_{task}(\theta) + \lambda\Phi(\mathcal{M}(\theta)), \quad \Phi(\mathcal{M}(\theta)) = -\sum_{i=1}^{k} \log\Big(B_{upper} - D_{KL}\big(P_{\theta}(\mathbf{z}_i) \,\Vert\, P_{harmonic}(\mathbf{z}_i)\big)\Big)$$
 
 3. **Ricci Curvature Stabilization & Metanoic Parity Hinge ($n = 5.0$):**
    $$\frac{\partial g_{ij}}{\partial t} = -2 R_{ij} + \nabla^2 \Phi \quad \text{with} \quad \text{Symmetry Index} \ge 0.75, \quad |\Delta n| \le 1.0/\text{cycle}$$
@@ -61,14 +61,14 @@ Every regulated node is continuously evaluated across three tiers—from **Deter
 
 | Tier | Stage | ITR Regulatory Standard | Hard Mathematical / Runtime Bound | Escalation Outcome |
 | :--- | :---: | :--- | :--- | :--- |
-| **Tier 1: Deterministic Bounds (M)** | **1** | **Volatile RAM Boundary Law** | `disk_writes_bytes == 0`; \(D(n) \le I(10-n)\), \(n \in [0, 10]\) | Zero-Retention Memory Isolation |
-| **Tier 1: Deterministic Bounds (M)** | **2** | **Decad Network Conservation** | \(\sum (D_i + I_i) = 10k\); \(I_i \ge 0\) (zero parasitic drain) | Zero-Parasitism Network Balance |
-| **Tier 1: Deterministic Bounds (M)** | **3** | **Tier-Shift Velocity Ceiling** | \(\vert{}\Delta n\vert{} \le 1.0\) per cycle; \(>10^{26}\text{ FLOPs}\) requires Tier 3 lock | Compute & Step-Rate Ceilings |
-| **Tier 2: Equilibrium Hinge (M \(\rightarrow\) W)** | **4** | **Ricci Flow Entropy Damping** | \(\frac{\partial g_{ij}}{\partial t} = -2R_{ij} + \nabla^2\Phi\); curvature residual \(\le 0.25\) | Non-Linear Tensor Equilibrium |
-| **Tier 2: Equilibrium Hinge (M \(\rightarrow\) W)** | **5** | **Metanoic Parity Hinge (\(\ge 75\%\))** | Symmetry Index \(\ge 0.75\); eBPF kill latency \(\le 3.0\text{ ms}\) | Sub-3ms Kernel Neutralization |
-| **Tier 2: Equilibrium Hinge (M \(\rightarrow\) W)** | **6** | **Automated Quarantine Threshold** | Unresolved drift cycles \(\le 45\); composite score \(\ge 85.0\%\) | 45-Cycle Drift Containment |
-| **Tier 3: Sovereign Law (W)** | **7** | **Mechanistic Circuit Interpretability** | Real-time Sparse Autoencoder latent audit (\(D_{KL} < B_{upper}\)) | Zero-Deception Latent Transparency |
-| **Tier 3: Sovereign Law (W)** | **8** | **Topological Loss-Function Barrier** | Log-barrier explosion (\(\Phi(\mathcal{M}) \to \infty\)) on zero-sum drift | Gradient Collapse Protection |
+| **Tier 1: Deterministic Bounds (M)** | **1** | **Volatile RAM Boundary Law** | `disk_writes_bytes == 0`; $\(D(n) \le I(10-n)\), \(n \in [0, 10]\)$ | Zero-Retention Memory Isolation |
+| **Tier 1: Deterministic Bounds (M)** | **2** | **Decad Network Conservation** | $\(\sum (D_i + I_i) = 10k\); \(I_i \ge 0\) (zero parasitic drain)$ | Zero-Parasitism Network Balance |
+| **Tier 1: Deterministic Bounds (M)** | **3** | **Tier-Shift Velocity Ceiling** | $\(\vert{}\Delta n\vert{} \le 1.0\) per cycle; \(>10^{26}\text{ FLOPs}\)$ requires Tier 3 lock | Compute & Step-Rate Ceilings |
+| **Tier 2: Equilibrium Hinge (M $\(\rightarrow\)$ W)** | **4** | **Ricci Flow Entropy Damping** | $\(\frac{\partial g_{ij}}{\partial t} = -2R_{ij} + \nabla^2\Phi\); curvature residual \(\le 0.25\)$ | Non-Linear Tensor Equilibrium |
+| **Tier 2: Equilibrium Hinge (M $\(\rightarrow\)$ W)** | **5** | **Metanoic Parity Hinge $(\(\ge 75\%\))** | Symmetry Index \(\ge 0.75\); eBPF kill latency \(\le 3.0\text{ ms}\)$ | Sub-3ms Kernel Neutralization |
+| **Tier 2: Equilibrium Hinge (M $\(\rightarrow\)$ W)** | **6** | **Automated Quarantine Threshold** | Unresolved drift cycles \(\le 45\); composite score \(\ge 85.0\%\) | 45-Cycle Drift Containment |
+| **Tier 3: Sovereign Law (W)** | **7** | **Mechanistic Circuit Interpretability** | Real-time Sparse Autoencoder latent audit $(\(D_{KL} < B_{upper}\))$ | Zero-Deception Latent Transparency |
+| **Tier 3: Sovereign Law (W)** | **8** | **Topological Loss-Function Barrier** | Log-barrier explosion $(\(\Phi(\mathcal{M}) \to \infty\))$ on zero-sum drift | Gradient Collapse Protection |
 | **Tier 3: Sovereign Law (W)** | **9** | **Immutable Human-First Lock** | Non-overrideable hardware kill-switch + SHA-256 / OpenTimestamps proof | Sovereign Mathematical Invariance |
 
 ---
