@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org",
   "$id": "https://iweology.io",
   "title": "ITRInboundEdgeTelemetryAndBounds",
-  "description": "Inbound zero-retention telemetry schema streamed from SAIA edge nodes to the ITR autonomous cloud regulator for machine-speed evaluation against Stages 1-9.",
+  "description": "Inbound zero-retention telemetry schema streamed from SAIA edge nodes to the ITR autonomous cloud regulator, enforcing active 12-month membership, cascading Main Consul hierarchy, and Sovereign Governance Overlay bounds.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,7 +10,9 @@
     "telemetry_packet_id",
     "captured_at",
     "cycle_sequence",
+    "membership_context",
     "edge_node_identity",
+    "sovereign_governance_overlay",
     "zero_retention_envelope",
     "live_invariant_readings",
     "packet_signature"
@@ -18,7 +20,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "ITR-TELEM-2026-V1"
+      "const": "ITR-TELEM-2026-V2"
     },
     "telemetry_packet_id": {
       "type": "string",
@@ -33,7 +35,50 @@
     "cycle_sequence": {
       "type": "integer",
       "minimum": 1,
-      "description": "Monotonically increasing processing cycle counter used to track Stage 6 (45-cycle quarantine threshold)."
+      "description": "Monotonically increasing processing cycle counter tracking Stage 6 (45-cycle quarantine threshold)."
+    },
+    "membership_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itr_member_id",
+        "membership_chamber",
+        "membership_tier",
+        "world_bank_ppp_ratio",
+        "license_expires_at"
+      ],
+      "properties": {
+        "itr_member_id": {
+          "type": "string",
+          "pattern": "^did:itr:member:[a-f0-9]{40}$",
+          "description": "Active 12-month cryptographic ITR Global Membership identifier."
+        },
+        "membership_chamber": {
+          "type": "string",
+          "enum": ["CHAMBER_A_SOVEREIGN", "CHAMBER_B_INSTITUTIONAL"]
+        },
+        "membership_tier": {
+          "type": "string",
+          "enum": ["A1", "A2a", "A2b", "A3a", "A3b", "A4", "A5", "B1", "B2", "B3", "B4"],
+          "description": "Chamber A (A1 Main Consul, A2a/A2b Ministries, A3a/A3b Provinces/Municipalities, A4 Blocs, A5 Universities) or Chamber B (B1 Hyperscalers, B2 Critical Infra, B3 Enterprise, B4 Startups)."
+        },
+        "parent_consul_did": {
+          "type": "string",
+          "pattern": "^did:itr:member:[a-f0-9]{40}$",
+          "description": "Optional parent National Main Consul (A1) or Corporate Group Consul DID for cascading proof rollups."
+        },
+        "world_bank_ppp_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5,
+          "description": "Official World Bank ICP Price Level Ratio (US = 1.00; locked to 1.00 for Tier B1 Hyperscalers)."
+        },
+        "license_expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Strict 365-day annual membership expiration timestamp."
+        }
+      }
     },
     "edge_node_identity": {
       "type": "object",
@@ -42,7 +87,8 @@
         "node_did",
         "saia_harness_version",
         "sentinel_kernel_active",
-        "jurisdiction_code"
+        "jurisdiction_code",
+        "sovereign_cloud_zone"
       ],
       "properties": {
         "node_did": {
@@ -54,13 +100,59 @@
           "pattern": "^SAIA-[0-9]+\\.[0-9]+\\.[0-9]+$"
         },
         "sentinel_kernel_active": {
-          "type": "boolean",
-          "description": "Indicates whether eBPF/XDP kernel-space interception is active."
+          "type": "boolean"
         },
         "jurisdiction_code": {
           "type": "string",
           "pattern": "^[A-Z]{2,5}$",
           "description": "ISO country or multilateral bloc code (e.g., ZA, BRICS, EU, US)."
+        },
+        "sovereign_cloud_zone": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Domestic cloud residency zone (e.g., ZA-JHB-01, ZA-CPT-01, EU-FRA-01)."
+        }
+      }
+    },
+    "sovereign_governance_overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overlay_id",
+        "statutory_frameworks",
+        "overlay_symmetry_min",
+        "overlay_drift_max_cycles",
+        "overlay_b_upper_ceiling"
+      ],
+      "properties": {
+        "overlay_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_-]{4,64}$",
+          "description": "Member-adapted overlay identifier (e.g., ZA-SARB-POPIA-V1)."
+        },
+        "statutory_frameworks": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 },
+          "minItems": 1,
+          "description": "Domestic statutes encoded in overlay (e.g., POPIA, SARB-D1-2018, PFMA)."
+        },
+        "overlay_symmetry_min": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.0,
+          "description": "Overlay may tighten symmetry gate above 0.75, never weaken below 0.75."
+        },
+        "overlay_drift_max_cycles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 45,
+          "description": "Overlay may tighten quarantine threshold below 45 cycles, never exceed 45."
+        },
+        "overlay_b_upper_ceiling": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "description": "Overlay-tightened topological ceiling B_upper (<= 1.0 core ceiling)."
         }
       }
     },
@@ -80,13 +172,11 @@
         },
         "disk_writes_bytes": {
           "type": "integer",
-          "const": 0,
-          "description": "Enforces Stage 1 zero persistent storage."
+          "const": 0
         },
         "raw_payload_stripped": {
           "type": "boolean",
-          "const": true,
-          "description": "Confirms all raw source code, model weights, and PII were stripped before cloud transmission."
+          "const": true
         },
         "ring_buffer_purged": {
           "type": "boolean",
@@ -115,77 +205,21 @@
         "critical_regressions_detected"
       ],
       "properties": {
-        "operational_tier_n": {
-          "type": "number",
-          "description": "Active operational state n (values > 10.0 trigger identity debt alert)."
-        },
-        "manifest_output_d": {
-          "type": "number",
-          "minimum": 0.0
-        },
-        "interior_anchor_i": {
-          "type": "number",
-          "description": "Inward structural anchor I(10-n); values < 0.0 indicate parasitic debt."
-        },
-        "network_node_count_k": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "network_mass_sum": {
-          "type": "number",
-          "description": "Measured sum(D_i + I_i) across k nodes; must equal 10 * k within tolerance."
-        },
-        "step_rate_delta_n": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Measured |delta n| since previous cycle (Stage 3 limit: <= 1.0)."
-        },
-        "ricci_curvature_residual": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Stage 4 tensor entropy residual after Ricci flow damping."
-        },
-        "symmetry_parity_index": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "description": "Stage 5 Metanoic Parity Gate score (threshold: >= 0.75)."
-        },
-        "kernel_kill_latency_ms": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Measured eBPF/XDP interception latency in milliseconds (threshold: <= 3.0 ms)."
-        },
-        "consecutive_imbalance_cycles": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Count of unresolved drift cycles (Stage 6 triggers QUARANTINED_DEFICIT at > 45)."
-        },
-        "kl_divergence": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Stage 7 Sparse Autoencoder latent divergence D_KL(P_theta || P_harmonic)."
-        },
-        "topological_ceiling_b_upper": {
-          "type": "number",
-          "exclusiveMinimum": 0.0,
-          "description": "Stage 8 immutable topological ceiling B_upper."
-        },
-        "log_barrier_penalty_phi": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Evaluated interior log-barrier penalty Phi(M(theta))."
-        },
-        "compute_flop_scale_log10": {
-          "type": "number",
-          "minimum": 0.0,
-          "description": "Log10 scale of cluster compute (values > 26.0 require Tier 3 lock verification)."
-        },
-        "critical_regressions_detected": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Count of critical conservation or security breaches (must be 0 to pass)."
-        }
+        "operational_tier_n": { "type": "number" },
+        "manifest_output_d": { "type": "number", "minimum": 0.0 },
+        "interior_anchor_i": { "type": "number" },
+        "network_node_count_k": { "type": "integer", "minimum": 1 },
+        "network_mass_sum": { "type": "number" },
+        "step_rate_delta_n": { "type": "number", "minimum": 0.0 },
+        "ricci_curvature_residual": { "type": "number", "minimum": 0.0 },
+        "symmetry_parity_index": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "kernel_kill_latency_ms": { "type": "number", "minimum": 0.0 },
+        "consecutive_imbalance_cycles": { "type": "integer", "minimum": 0 },
+        "kl_divergence": { "type": "number", "minimum": 0.0 },
+        "topological_ceiling_b_upper": { "type": "number", "exclusiveMinimum": 0.0 },
+        "log_barrier_penalty_phi": { "type": "number", "minimum": 0.0 },
+        "compute_flop_scale_log10": { "type": "number", "minimum": 0.0 },
+        "critical_regressions_detected": { "type": "integer", "minimum": 0 }
       }
     },
     "packet_signature": {
@@ -202,12 +236,10 @@
         },
         "edge_enclave_signature": {
           "type": "string",
-          "minLength": 64,
-          "description": "Hardware-anchored cryptographic signature from the SAIA edge sandbox."
+          "minLength": 64
         }
       }
     }
   }
 }
-
-    
+   
