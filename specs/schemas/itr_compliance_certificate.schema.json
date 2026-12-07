@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org",
   "$id": "https://iweology.io",
   "title": "ITRComplianceCertificateAndTelemetryProof",
-  "description": "Canonical zero-retention cryptographic compliance proof and cloud telemetry schema for the Intelligent Technology Regulator (ITR) 9-Stage Governance Standard.",
+  "description": "Canonical zero-retention cryptographic compliance proof and TIME seal verification schema for ITR-CERT-2026-V2.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "ITR-CERT-2026-V1"
+      "const": "ITR-CERT-2026-V2"
     },
     "certificate_id": {
       "type": "string",
@@ -47,13 +47,39 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "itr_member_id",
+        "membership_chamber",
+        "membership_tier",
+        "world_bank_ppp_ratio",
         "node_did",
         "jurisdiction_code",
-        "scope_tier",
+        "sovereign_cloud_zone",
+        "overlay_id",
         "auditing_authority",
         "runtime_shield_active"
       ],
       "properties": {
+        "itr_member_id": {
+          "type": "string",
+          "pattern": "^did:itr:member:[a-f0-9]{40}$"
+        },
+        "membership_chamber": {
+          "type": "string",
+          "enum": ["CHAMBER_A_SOVEREIGN", "CHAMBER_B_INSTITUTIONAL"]
+        },
+        "membership_tier": {
+          "type": "string",
+          "enum": ["A1", "A2a", "A2b", "A3a", "A3b", "A4", "A5", "B1", "B2", "B3", "B4"]
+        },
+        "parent_consul_did": {
+          "type": "string",
+          "pattern": "^did:itr:member:[a-f0-9]{40}$"
+        },
+        "world_bank_ppp_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5
+        },
         "node_did": {
           "type": "string",
           "pattern": "^did:iweo:node:[a-f0-9]{40}$"
@@ -62,14 +88,13 @@
           "type": "string",
           "pattern": "^[A-Z]{2,5}$"
         },
-        "scope_tier": {
+        "sovereign_cloud_zone": {
           "type": "string",
-          "enum": [
-            "NATIONAL_MINISTRY",
-            "MULTILATERAL_BLOC",
-            "CRITICAL_INFRASTRUCTURE",
-            "ENTERPRISE_SYSTEM"
-          ]
+          "minLength": 3
+        },
+        "overlay_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_-]{4,64}$"
         },
         "auditing_authority": {
           "type": "string",
@@ -78,9 +103,10 @@
         "runtime_shield_active": {
           "type": "boolean"
         },
-        "icit_architect_token": {
-          "type": "string",
-          "pattern": "^did:icit:engineer:[a-f0-9]{40}$"
+        "registered_seal_domains": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 },
+          "description": "Authorized domains bound to the dynamic TIME / ITR Cryptographic Seal."
         }
       }
     },
@@ -94,22 +120,10 @@
         "human_intervention_count"
       ],
       "properties": {
-        "volatile_ram_only": {
-          "type": "boolean",
-          "const": true
-        },
-        "persistent_bytes_retained": {
-          "type": "integer",
-          "const": 0
-        },
-        "raw_payload_transmitted": {
-          "type": "boolean",
-          "const": false
-        },
-        "human_intervention_count": {
-          "type": "integer",
-          "const": 0
-        }
+        "volatile_ram_only": { "type": "boolean", "const": true },
+        "persistent_bytes_retained": { "type": "integer", "const": 0 },
+        "raw_payload_transmitted": { "type": "boolean", "const": false },
+        "human_intervention_count": { "type": "integer", "const": 0 }
       }
     },
     "mathematical_invariants": {
@@ -130,63 +144,18 @@
         "unresolved_drift_cycles"
       ],
       "properties": {
-        "composite_integrity_score": {
-          "type": "number",
-          "minimum": 85.0,
-          "maximum": 100.0
-        },
-        "critical_regressions": {
-          "type": "integer",
-          "const": 0
-        },
-        "operational_tier_n": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 10.0
-        },
-        "manifest_output_d": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 10.0
-        },
-        "interior_anchor_i": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 10.0
-        },
-        "network_conservation_delta": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 0.0001
-        },
-        "step_rate_delta_n": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0
-        },
-        "symmetry_parity_index": {
-          "type": "number",
-          "minimum": 0.75,
-          "maximum": 1.0
-        },
-        "kl_divergence": {
-          "type": "number",
-          "minimum": 0.0
-        },
-        "topological_ceiling_b_upper": {
-          "type": "number",
-          "exclusiveMinimum": 0.0
-        },
-        "kernel_kill_latency_ms": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 3.0
-        },
-        "unresolved_drift_cycles": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 45
-        }
+        "composite_integrity_score": { "type": "number", "minimum": 85.0, "maximum": 100.0 },
+        "critical_regressions": { "type": "integer", "const": 0 },
+        "operational_tier_n": { "type": "number", "minimum": 0.0, "maximum": 10.0 },
+        "manifest_output_d": { "type": "number", "minimum": 0.0, "maximum": 10.0 },
+        "interior_anchor_i": { "type": "number", "minimum": 0.0, "maximum": 10.0 },
+        "network_conservation_delta": { "type": "number", "minimum": 0.0, "maximum": 0.0001 },
+        "step_rate_delta_n": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "symmetry_parity_index": { "type": "number", "minimum": 0.75, "maximum": 1.0 },
+        "kl_divergence": { "type": "number", "minimum": 0.0 },
+        "topological_ceiling_b_upper": { "type": "number", "exclusiveMinimum": 0.0 },
+        "kernel_kill_latency_ms": { "type": "number", "minimum": 0.0, "maximum": 3.0 },
+        "unresolved_drift_cycles": { "type": "integer", "minimum": 0, "maximum": 45 }
       }
     },
     "stage_compliance_matrix": {
@@ -252,25 +221,14 @@
         "ledger_anchor_protocol"
       ],
       "properties": {
-        "proof_sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        },
-        "spec_sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        },
-        "cloud_validator_signature": {
-          "type": "string",
-          "minLength": 64
-        },
+        "proof_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "spec_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "cloud_validator_signature": { "type": "string", "minLength": 64 },
         "ledger_anchor_protocol": {
           "type": "string",
           "enum": ["OPENTIMESTAMPS_BITCOIN", "ARWEAVE_PERMAWEB", "DUAL_ANCHOR"]
         },
-        "ledger_receipt_id": {
-          "type": "string"
-        }
+        "ledger_receipt_id": { "type": "string" }
       }
     }
   },
@@ -285,22 +243,10 @@
         "sublevel_3_cryptographic_proof"
       ],
       "properties": {
-        "status": {
-          "type": "string",
-          "const": "PASS"
-        },
-        "sublevel_1_formal_invariant": {
-          "type": "boolean",
-          "const": true
-        },
-        "sublevel_2_kernel_enforcement": {
-          "type": "boolean",
-          "const": true
-        },
-        "sublevel_3_cryptographic_proof": {
-          "type": "boolean",
-          "const": true
-        }
+        "status": { "type": "string", "const": "PASS" },
+        "sublevel_1_formal_invariant": { "type": "boolean", "const": true },
+        "sublevel_2_kernel_enforcement": { "type": "boolean", "const": true },
+        "sublevel_3_cryptographic_proof": { "type": "boolean", "const": true }
       }
     }
   }
