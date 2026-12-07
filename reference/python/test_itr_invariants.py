@@ -97,7 +97,6 @@ class TestItrInvariantRegulatorV2(unittest.TestCase):
         self.assertEqual(result["regulated_entity"]["membership_tier"], "A2a")
         self.assertEqual(result["regulated_entity"]["overlay_id"], "ZA-SARB-POPIA-V1")
         self.assertEqual(result["sovereignty_attestation"]["human_intervention_count"], 0)
-unittest.main()
 
     def test_exact_world_bank_ppp_and_hyperscaler_lock(self):
         # South Africa National Main Consul (A1): $4.5M * 18.00 * 0.43 = R34,830,000
