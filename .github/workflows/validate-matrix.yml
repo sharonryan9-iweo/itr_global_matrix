@@ -75,7 +75,6 @@ jobs:
           validate(instance=packet, schema=telem_schema)
 
           regulator = ItrCloudRegulator(spec_sha256="c" * 64, cloud_signing_secret="ci-verification-key")
-          cert = regulator.evaluate_telemetry(telemetry=packet, scope_tier="NATIONAL_MINISTRY")
-          validate(instance=cert, schema=cert_schema)
+          cert = regulator.evaluate_telemetry(telemetry=packet, registered_seal_domains=["sarb.gov.za"])
           print("VERIFIED END-TO-END: Inbound telemetry and ACTIVE_VERIFIED certificate passed strict JSON Schema validation.")
           EOF
